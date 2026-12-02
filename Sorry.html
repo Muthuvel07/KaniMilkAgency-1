@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>I’m Sorry 🌷</title>
+<style>
+:root{--bg:#fff0f3;--g1:#ffd6e0;--g2:#ffe9d6;--g3:#e9d6ff;--fg:#4a1626;--accent:#e63c6e;--card:#ffffffd9;--btn-fg:#fff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1f0b14;--g1:#2a0f1c;--g2:#1c1030;--g3:#33121f;--fg:#ffe3ea;--accent:#ff5c8a;--card:#34121fd9;--btn-fg:#2a0a14;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1f0b14;--g1:#2a0f1c;--g2:#1c1030;--g3:#33121f;--fg:#ffe3ea;--accent:#ff5c8a;--card:#34121fd9;--btn-fg:#2a0a14;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background-color:var(--bg);background-image:linear-gradient(135deg,var(--g1),var(--g2),var(--g3),var(--g1));background-size:300% 300%;animation:bg 14s ease infinite;color:var(--fg);font-family:Georgia,"Noto Sans Tamil","Latha",serif;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center}
+@keyframes bg{50%{background-position:100% 100%}}
+.fx{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.fx span{position:absolute;animation:up linear forwards}
+.up{bottom:-40px}.dn{top:-40px}
+@keyframes up{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+@keyframes dn{to{transform:translateY(115vh) rotate(360deg)}}
+.fx .dn{animation-name:dn}
+.sp{position:fixed;pointer-events:none;z-index:8;animation:sp .8s forwards;font-size:18px}
+@keyframes sp{to{transform:translateY(-30px) scale(.3);opacity:0}}
+#fw{position:fixed;inset:0;z-index:9;pointer-events:none}
+.lang{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:10px;z-index:10;display:flex;gap:5px}
+.lang button{padding:7px 11px;font:inherit;font-size:14px;border-radius:999px;cursor:pointer;background:var(--card);color:var(--fg);border:2px solid var(--accent)}
+.lang button.active{background:var(--accent);color:var(--btn-fg)}
+.card{position:relative;z-index:2;background:var(--card);backdrop-filter:blur(8px);border-radius:28px;padding:30px 22px;width:min(92%,430px);max-height:84%;overflow-y:auto;box-shadow:0 10px 50px #e63c6e44}
+.screen{display:none;animation:fade .9s ease}
+.screen.on{display:block}
+@keyframes fade{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+h1{font-size:clamp(28px,8.5vw,42px);margin:8px 0;color:var(--accent);line-height:1.2;animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{text-shadow:0 0 22px #e63c6e88}}
+p{font-size:18px;line-height:1.6;margin:10px 0}
+.big{font-size:72px;display:inline-block;animation:beat 1.4s infinite}
+@keyframes beat{0%,100%{transform:scale(1)}30%{transform:scale(1.15)}60%{transform:scale(1.04)}}
+.card .m{font:inherit;font-size:17px;border:2px solid var(--accent);border-radius:999px;padding:13px 24px;background:var(--accent);color:var(--btn-fg);cursor:pointer;margin:7px 5px;box-shadow:0 6px 20px #e63c6e44}
+.card .m:active{transform:scale(.96)}
+.card .alt{background:transparent;color:var(--fg);box-shadow:none}
+.mini{background:var(--bg);border-radius:16px;padding:12px;margin:10px 0;opacity:0;animation:fade .8s forwards}
+.mini:nth-of-type(1){animation-delay:.3s}.mini:nth-of-type(2){animation-delay:1.3s}.mini:nth-of-type(3){animation-delay:2.3s}
+#next,#go{visibility:hidden}
+#tw{white-space:pre-line}
+@media (prefers-reduced-motion: reduce){body{animation:none}}
+</style>
+</head>
+<body>
+<div class="fx" id="fx" aria-hidden="true"></div>
+<canvas id="fw"></canvas>
+<div class="lang">
+  <button id="l-en" class="active">English</button>
+  <button id="l-id">Indonesia</button>
+  <button id="l-ta">தமிழ்</button>
+</div>
+<main class="card">
+  <section class="screen on" id="s1">
+    <div class="big">💌</div>
+    <h1 data-t="t1"></h1>
+    <p data-t="ask"></p>
+    <button class="m" id="open" data-t="open"></button>
+  </section>
+  <section class="screen" id="s2">
+    <div class="big">🥺</div>
+    <h1 data-t="t2"></h1>
+    <p id="tw"></p>
+    <button class="m" id="next" data-t="next"></button>
+  </section>
+  <section class="screen" id="s3">
+    <div class="big">🌷</div>
+    <h1 data-t="t3"></h1>
+    <div class="mini" data-t="c1"></div>
+    <div class="mini" data-t="c2"></div>
+    <div class="mini" data-t="c3"></div>
+    <button class="m" id="go" data-t="next"></button>
+  </section>
+  <section class="screen" id="s4">
+    <div class="big">🕊️</div>
+    <h1 data-t="t4"></h1>
+    <p data-t="p4"></p>
+    <p><b data-t="q"></b></p>
+    <div>
+      <button class="m" id="yes" data-t="yes"></button>
+      <button class="m alt" id="no" data-t="no"></button>
+    </div>
+  </section>
+  <section class="screen" id="s5">
+    <div class="big">🥰</div>
+    <h1 data-t="t5"></h1>
+    <p data-t="p5"></p>
+  </section>
+  <section class="screen" id="s6">
+    <div class="big">🌙</div>
+    <h1 data-t="t6"></h1>
+    <p data-t="p6"></p>
+  </section>
+</main>
+<script>
+var NAME='Ifaaja',FROM='',WHY='';
+var T={
+ en:{dear:'dear',t1:'A message for you…',ask:'Tap to read it 💌',open:'Open 💌',
+  t2:'I’m sorry, {n}',p2:'I know I hurt you, and I understand why you chose distance. I’m not writing to pressure you. I only want you to know that I’m truly and deeply sorry.',next:'Continue',
+  t3:'What I want you to know',c1:'🌷 I take full responsibility for what I did',c2:'🕊️ Your peace matters more than my need to be forgiven',c3:'🤍 I will respect whatever you decide',
+  t4:'Whenever you’re ready',p4:'There is no pressure and no wrong answer. Take all the time you need.',q:'How does your heart feel?',yes:'I forgive you 💕',no:'I need more time 🌙',
+  t5:'Thank you 🌷',p5:'Thank you for forgiving me, {n}. It means more than I can say. I will keep learning and do better.',
+  t6:'Thank you for reading 🌙',p6:'I completely understand, {n}. Take all the time you need. I won’t bother you. I wish you happiness and peace, always.'},
+ id:{dear:'sayang',t1:'Sebuah pesan untukmu…',ask:'Ketuk untuk membacanya 💌',open:'Buka 💌',
+  t2:'Maafkan aku, {n}',p2:'Aku tahu aku sudah menyakitimu, dan aku mengerti kenapa kamu memilih menjauh. Aku menulis ini bukan untuk menekanmu. Aku hanya ingin kamu tahu bahwa aku benar-benar menyesal.',next:'Lanjut',
+  t3:'Yang ingin kamu ketahui',c1:'🌷 Aku bertanggung jawab penuh atas perbuatanku',c2:'🕊️ Ketenanganmu lebih penting daripada keinginanku untuk dimaafkan',c3:'🤍 Aku akan menghargai apa pun keputusanmu',
+  t4:'Kapan pun kamu siap',p4:'Tidak ada paksaan dan tidak ada jawaban yang salah. Ambil waktu sebanyak yang kamu butuhkan.',q:'Bagaimana perasaanmu?',yes:'Aku maafkan 💕',no:'Aku butuh waktu 🌙',
+  t5:'Terima kasih 🌷',p5:'Terima kasih sudah memaafkanku, {n}. Artinya sangat besar bagiku. Aku akan terus belajar dan jadi lebih baik.',
+  t6:'Terima kasih sudah membaca 🌙',p6:'Aku mengerti sepenuhnya, {n}. Ambil waktu sebanyak yang kamu butuhkan. Aku tidak akan mengganggumu. Semoga kamu selalu bahagia dan damai.'},
+ ta:{dear:'அன்பே',t1:'உனக்காக ஒரு செய்தி…',ask:'படிக்க தொடு 💌',open:'திற 💌',
+  t2:'என்னை மன்னித்துவிடு, {n}',p2:'நான் உன்னை காயப்படுத்திவிட்டேன் என்பது எனக்குத் தெரியும், நீ ஏன் விலகினாய் என்பதும் புரிகிறது. உன்னை வற்புறுத்த இதை எழுதவில்லை. நான் உண்மையாகவே மனதார வருந்துகிறேன் என்பதை மட்டும் நீ அறிய வேண்டும்.',next:'தொடர்',
+  t3:'நீ அறிய வேண்டியது',c1:'🌷 நான் செய்த தவறுக்கு முழுப் பொறுப்பு என்னுடையது',c2:'🕊️ நான் மன்னிப்பு பெறுவதைவிட உன் மன அமைதி முக்கியம்',c3:'🤍 நீ எடுக்கும் எந்த முடிவையும் நான் மதிப்பேன்',
+  t4:'நீ தயாராகும்போது',p4:'எந்த கட்டாயமும் இல்லை, தவறான பதிலும் இல்லை. உனக்குத் தேவையான நேரத்தை எடுத்துக்கொள்.',q:'உன் மனதில் என்ன இருக்கிறது?',yes:'மன்னித்தேன் 💕',no:'எனக்கு நேரம் வேண்டும் 🌙',
+  t5:'நன்றி 🌷',p5:'என்னை மன்னித்ததற்கு நன்றி, {n}. அது எனக்கு மிகவும் பெரிய விஷயம். தொடர்ந்து கற்றுக்கொண்டு இன்னும் நல்லவனாக இருப்பேன்.',
+  t6:'படித்ததற்கு நன்றி 🌙',p6:'எனக்கு முழுமையாகப் புரிகிறது, {n}. உனக்குத் தேவையான நேரத்தை எடுத்துக்கொள். நான் உன்னைத் தொந்தரவு செய்ய மாட்டேன். எப்போதும் மகிழ்ச்சியாகவும் அமைதியாகவும் இரு.'}
+};
+var lang='en',cur='s1',tm;
+function g(id){return document.getElementById(id)}
+function render(){
+  document.documentElement.lang=lang;
+  var n=NAME||T[lang].dear;
+  document.querySelectorAll('[data-t]').forEach(function(e){e.textContent=T[lang][e.dataset.t].replace('{n}',n)});
+  ['en','id','ta'].forEach(function(l){g('l-'+l).classList.toggle('active',l===lang)});
+  if(cur==='s2')typeIt();
+}
+function typeIt(){
+  clearInterval(tm);
+  var txt=T[lang].p2+(WHY?' '+WHY:'')+(FROM?'\n\n— '+FROM:''),i=0,el=g('tw'),b=g('next');
+  el.textContent='';b.style.visibility='hidden';
+  tm=setInterval(function(){
+    el.textContent=txt.slice(0,++i);
+    if(i%4===0)spark(innerWidth/2,innerHeight/2,'🌸');
+    if(i>=txt.length){clearInterval(tm);b.style.visibility='visible'}
+  },lang==='ta'?30:38);
+}
+['en','id','ta'].forEach(function(l){g('l-'+l).onclick=function(){lang=l;render()}});
+render();
+
+var fx=g('fx'),hs=['🤍','💗','🌷','💕'],ps=['🌸','🌹','🌷'];
+function fall(up){
+  var s=document.createElement('span'),a=up?hs:ps;
+  s.textContent=a[Math.floor(Math.random()*a.length)];
+  s.className=up?'up':'dn';
+  s.style.left=Math.random()*100+'%';
+  s.style.fontSize=(16+Math.random()*24)+'px';
+  s.style.animationDuration=(6+Math.random()*5)+'s';
+  fx.appendChild(s);
+  setTimeout(function(){s.remove()},11500);
+}
+setInterval(function(){fall(true)},600);
+setInterval(function(){fall(false)},800);
+function spark(x,y,c){
+  var s=document.createElement('div');
+  s.className='sp';s.textContent=c||'✨';
+  s.style.left=(x+Math.random()*40-20)+'px';s.style.top=(y+Math.random()*20-10)+'px';
+  document.body.appendChild(s);
+  setTimeout(function(){s.remove()},800);
+}
+var last=0;
+document.addEventListener('pointermove',function(e){
+  var n=Date.now();if(n-last<70)return;last=n;spark(e.clientX,e.clientY);
+});
+function show(id){
+  cur=id;
+  document.querySelectorAll('.screen').forEach(function(e){e.classList.remove('on')});
+  g(id).classList.add('on');
+  if(id==='s2')typeIt();
+  if(id==='s3')setTimeout(function(){g('go').style.visibility='visible'},3300);
+}
+g('open').onclick=function(){show('s2')};
+g('next').onclick=function(){show('s3')};
+g('go').onclick=function(){show('s4')};
+g('no').onclick=function(){show('s6')};
+
+var cv=g('fw'),cx=cv.getContext('2d'),P=[],run=false;
+function size(){cv.width=innerWidth;cv.height=innerHeight}
+size();addEventListener('resize',size);
+function burst(x,y){
+  var h=Math.random()*360;
+  for(var i=0;i<50;i++){
+    var a=Math.random()*6.28,v=2+Math.random()*4;
+    P.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:'hsl('+(h+Math.random()*40)+',100%,70%)'});
+  }
+}
+function loop(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  P=P.filter(function(p){return p.l>0});
+  P.forEach(function(p){
+    p.x+=p.vx;p.y+=p.vy;p.vy+=.06;p.l-=.012;
+    cx.globalAlpha=Math.max(p.l,0);cx.fillStyle=p.c;
+    cx.beginPath();cx.arc(p.x,p.y,2.5,0,6.28);cx.fill();
+  });
+  if(run||P.length)requestAnimationFrame(loop);
+}
+g('yes').onclick=function(){
+  show('s5');run=true;loop();
+  var n=0,iv=setInterval(function(){
+    burst(Math.random()*cv.width,Math.random()*cv.height*.6);
+    fall(true);fall(true);
+    if(++n>16){clearInterval(iv);run=false}
+  },400);
+};
+</script>
+</body>
+</html>
